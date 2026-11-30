@@ -9,6 +9,12 @@ Sitemap: https://www.gov.uk/sitemap.xml
 User-agent: meta-externalagent
 Disallow: /search/all*
 
+# The Meta-WebIndexer crawler navigates the web to improve Meta AI search result quality for users.
+# In doing so, Meta analyzes online content to enhance the relevance and accuracy of Meta AI.
+# Explicitly disallowing the user-agent due to the volume of requests
+User-agent: meta-webindexer
+Disallow: /search/all*
+
 # https://ahrefs.com/robot/ crawls the site frequently
 User-agent: AhrefsBot
 Crawl-delay: 10
