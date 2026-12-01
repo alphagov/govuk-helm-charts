@@ -170,6 +170,25 @@ groups:
             Opensearch node {{ $labels.node }} has less than 10% disk space
             remaining. Increase storage capacity as a matter of priority.
 
+  - name: SearchApiHighTrafficAlerts
+    rules:
+      - record: search_api:search_http_request_total:rate5m
+        expr: |
+          sum(rate(http_requests_total{job="search-api", search_api_endpoint="search"}[5m])) * 60
+      - alert: SearchApiHighTraffic
+        expr: search_api:search_http_request_total:rate5m > 10000
+        labels:
+          severity: warning
+          destination: slack-search-team
+        annotations:
+          summary: "Search API: High Search Traffic"
+          grafana_path: >-
+            d/emvd8hx/gov-uk-search-api-v1?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-5
+          runbook_url: >-
+            https://docs.publishing.service.gov.uk/manual/search-api-alerts-and-monitoring.html#high-traffic
+          description: >-
+            The rate of search requests has gone over 10,000 requests per minute. Consider investigating.
+
   - name: SearchApiCronjobs
     rules:
       - alert: CronjobFailed => CronjobSuccessThreshold
