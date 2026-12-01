@@ -8,5 +8,6 @@ images:
 
 # Schedule for the CronJob; override via `helmValues.schedule` in app-config.
 schedule:
-  cron: "0 3 * * 0"
+  # 3am Wednesday morning
+  cron: "0 3 * * 3"
   timezone: Europe/London
