@@ -332,6 +332,53 @@ tests:
               description: >-
                 Opensearch node node1 has less than 10% disk space
                 remaining. Increase storage capacity as a matter of priority.
+
+  # Tests for search_api:search_http_request_total:rate5m
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{namespace="apps", job="search-api", search_api_endpoint="search"}'
+        values: '0x5 20+20x5'
+    promql_expr_test:
+      - expr: search_api:search_http_request_total:rate5m
+        eval_time: 5m
+        exp_samples:
+          - value: 0
+            labels: 'search_api:search_http_request_total:rate5m'
+      - expr: search_api:search_http_request_total:rate5m
+        eval_time: 6m
+        exp_samples:
+          - value: 4
+            labels: 'search_api:search_http_request_total:rate5m'
+      - expr: search_api:search_http_request_total:rate5m
+        eval_time: 10m
+        exp_samples:
+          - value: 20
+            labels: 'search_api:search_http_request_total:rate5m'
+
+  # Tests for SearchApiHighTrafficAlerts
+  - interval: 1m
+    input_series:
+      - series: 'search_api:search_http_request_total:rate5m'
+        values: '5000+1000x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SearchApiHighSearchTraffic
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: SearchApiHighSearchTraffic
+        exp_alerts:
+          - exp_labels:
+              alertname: SearchApiHighSearchTraffic
+              severity: warning
+              destination: slack-search-team
+            exp_annotations:
+              summary: "Search API: High Search Traffic"
+              grafana_path: >-
+                d/emvd8hx/gov-uk-search-api-v1?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-5
+              runbook_url: >-
+                https://docs.publishing.service.gov.uk/manual/search-api-alerts-and-monitoring.html#high-traffic
+              description: "The rate of search requests to search-api has gone over 10,000 requests per minute. Consider investigating."
+
 # search-api cronjob tests
   - interval: 1m
     input_series:
