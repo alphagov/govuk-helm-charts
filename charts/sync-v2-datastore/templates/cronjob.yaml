@@ -81,7 +81,7 @@ spec:
           containers:
             - name: publishing-api-republish-all
               image: "{{ .Values.images.PublishingApi.repository }}:{{ .Values.images.PublishingApi.tag }}"
-              command: ["rake", "queue:requeue_all_the_ever_published_things[bulk.search_api_v2_sync]"]
+              command: ["rake", "queue:requeue_all_the_published_things[bulk.search_api_v2_sync]"]
               envFrom:
                 - configMapRef:
                     name: govuk-apps-env
