@@ -189,9 +189,9 @@ groups:
           description: >-
             The rate of search requests to search-api has gone over 10,000 requests per minute. Consider investigating.
 
-  - name: SearchApiCronjobs
+  - name: SearchApiCronjobAlerts
     rules:
-      - alert: CronjobFailed => CronjobSuccessThreshold
+      - alert: SearchApiLoadPageTraffic
         # Set alert to trigger when last successful time is over 50 hours
         expr: >-
           time() -
