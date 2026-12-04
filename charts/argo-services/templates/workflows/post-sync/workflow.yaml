@@ -7,12 +7,17 @@ spec:
     annotations:
       workflows.argoproj.io/title: "**post-sync-{{ "{{workflow.parameters.application}}" }}-{{ "{{workflow.parameters.imageTag}}" }}**"
       workflows.argoproj.io/description: "`promote: {{ "{{workflow.parameters.promoteDeployment}}" }} auto_deploy: {{ "{{workflow.parameters.automaticDeploysEnabled}}" }}`"
-    labels:
-      repoName: "{{ `{{workflow.parameters.repoName}}` }}"
-      application: "{{ `{{workflow.parameters.application}}` }}"
-      imageTag: "{{ `{{workflow.parameters.imageTag}}` }}"
-      promoteDeployment: "{{ `{{workflow.parameters.promoteDeployment}}` }}"
-      automaticDeploysEnabled: "{{ `{{workflow.parameters.automaticDeploysEnabled}}` }}"
+    labelsFrom:
+      repoName:
+        expression: workflow.parameters.repoName
+      application:
+        expression: workflow.parameters.application
+      imageTag:
+        expression: workflow.parameters.imageTag
+      promoteDeployment:
+        expression: workflow.parameters.promoteDeployment
+      automaticDeploysEnabled:
+        expression: workflow.parameters.automaticDeploysEnabled
   entrypoint: handle-sync-event
   onExit: exit-handler
   retryStrategy:
