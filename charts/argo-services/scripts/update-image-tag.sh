@@ -25,7 +25,7 @@ if [[ "${current_image_tag}" = "${IMAGE_TAG}" ]] &&
 fi
 
 # Delete branch at origin if already exists
-if git ls-remote --heads origin "${BRANCH}" | grep -q "${BRANCH}"; then
+if grep -q "${BRANCH}" < <(git ls-remote --heads origin "${BRANCH}"); then
     echo "Deleting existing branch ${BRANCH} at origin"
     git push origin --delete "${BRANCH}"
 fi

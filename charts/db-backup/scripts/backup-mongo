@@ -30,6 +30,7 @@ dump_is_readable () {
   #
   # So we should check every return code in the PIPESTATUS array (an array of the
   # return codes of every command in the pipe) and ignore any that were 141 SIGPIPE
+  # shellcheck disable=SC2337
   if ! s5cmd cat -c 1 -p 1 "$1" | gzip -d | head -c 100 | grep -q concurrent_collections; then
     for EXIT_CODE in "${PIPESTATUS[@]}"; do
       if [[ "$EXIT_CODE" -ne 0 ]] && [[ "$EXIT_CODE" -ne 141 ]]; then
