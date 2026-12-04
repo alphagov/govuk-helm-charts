@@ -3159,7 +3159,7 @@ govukApplications:
     chartPath: charts/search-index-env-sync
     postSyncWorkflowEnabled: "false"
   - name: sync-v2-datastore
-    # Wednesday at 03:00: search-api-v2 documents:purge_docs, then publishing-api republish_all.
+    # Monday at 03:00: search-api-v2 documents:purge_docs, then publishing-api republish_all.
     chartPath: charts/sync-v2-datastore
     postSyncWorkflowEnabled: "false"
     imageValues:
@@ -3167,7 +3167,7 @@ govukApplications:
       - publishing-api
     helmValues:
       schedule:
-        cron: "0 3 * * 3"
+        cron: "0 3 * * 1"
         timezone: "Europe/London"
         suspend: false
   - name: service-manual-publisher
