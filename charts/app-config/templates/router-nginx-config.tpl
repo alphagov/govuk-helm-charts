@@ -132,6 +132,22 @@ http {
       rewrite ^\/(.+)[/.]$ $scheme://$host/$1 permanent;
     }
 
+    # Static assets are usually served up by Fastly. Prefixing www-origin.publishing.service.gov.uk onto a page in the live stack
+    # will mean the request bypasses Fastly. So in this case the request for static assets has to be proxied to S3 directly
+    location /assets {
+      proxy_set_header   Authorization "";
+      proxy_set_header   Connection "";
+      proxy_set_header   X-Real-IP $remote_addr;  # TODO: pass the actual end-client address
+      proxy_hide_header  x-amz-id-2;
+      proxy_hide_header  x-amz-meta-server-side-encryption;
+      proxy_hide_header  x-amz-request-id;
+      proxy_hide_header  x-amz-server-side-encryption;
+      proxy_hide_header  x-amz-version-id;
+      proxy_pass         https://govuk-app-assets-{{ .Values.govukEnvironment }}.s3.eu-west-1.amazonaws.com;
+
+      add_header Cache-Control "max-age=31536000, public, immutable";
+    }
+
     # Allow cookie headers to pass for services that require them
     # Requests for these services will use this location as nginx will select the most
     # specific location directive for a given request
