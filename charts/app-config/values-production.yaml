@@ -38,8 +38,6 @@ _alb-ingress-group-backend: &alb-ingress-group-backend
   alb.ingress.kubernetes.io/load-balancer-attributes: >
     access_logs.s3.enabled=true, access_logs.s3.bucket=govuk-{{ .Values.govukEnvironment }}-aws-logging, access_logs.s3.prefix=elb/backend
 
-emergency-banner-redis:
-  - &emergency-banner-redis redis://whitehall-admin-redis/1
 rdsParquetExports:
   enabled: false
   serviceAccount:
@@ -346,8 +344,6 @@ govukApplications:
             secretKeyRef:
               name: signon-token-collections-email-alert-api
               key: bearer_token
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
       supports_emergency_banner: true
       cronTasks: []
   - name: draft-collections
@@ -373,8 +369,6 @@ govukApplications:
             secretKeyRef:
               name: signon-token-collections-email-alert-api
               key: bearer_token
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: PLEK_HOSTNAME_PREFIX
           value: draft-
       supports_emergency_banner: true
@@ -1085,8 +1079,6 @@ govukApplications:
             secretKeyRef:
               name: email-alert-auth
               key: token
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
       supports_emergency_banner: true
       cronTasks: []
   - name: draft-email-alert-frontend
@@ -1128,8 +1120,6 @@ govukApplications:
             secretKeyRef:
               name: email-alert-auth
               key: token
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
       supports_emergency_banner: true
       cronTasks: []
   - name: email-alert-service
@@ -1183,8 +1173,6 @@ govukApplications:
       kubernetesProbeEndpoints:
         startupProbe: "/healthcheck/ready"
       extraEnv:
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: GOVUK_NOTIFY_SURVEY_SIGNUP_REPLY_TO_ID
           value: e8b2d8a6-db5f-4346-9fbd-49b16b531e1c
         - name: GOVUK_NOTIFY_SURVEY_SIGNUP_TEMPLATE_ID
@@ -1230,8 +1218,6 @@ govukApplications:
       extraEnv:
         - name: PLEK_HOSTNAME_PREFIX
           value: draft-
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: GOVUK_NOTIFY_SURVEY_SIGNUP_REPLY_TO_ID
           value: e8b2d8a6-db5f-4346-9fbd-49b16b531e1c
         - name: GOVUK_NOTIFY_SURVEY_SIGNUP_TEMPLATE_ID
@@ -1276,8 +1262,6 @@ govukApplications:
             secretKeyRef:
               name: signon-token-finder-frontend-email-alert-api
               key: bearer_token
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: MEMCACHE_SERVERS
           value: frontend-memcached-govuk.eks.production.govuk-internal.digital
         - name: WEB_CONCURRENCY
@@ -1318,8 +1302,6 @@ govukApplications:
       kubernetesProbeEndpoints:
         startupProbe: "/healthcheck/ready"
       extraEnv:
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: MEMCACHE_SERVERS
           value: frontend-memcached-govuk.eks.production.govuk-internal.digital
         - name: ACCOUNT_API_BEARER_TOKEN
@@ -1382,8 +1364,6 @@ govukApplications:
       kubernetesProbeEndpoints:
         startupProbe: "/healthcheck/ready"
       extraEnv:
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: PLEK_HOSTNAME_PREFIX
           value: draft-
         - name: PUBLISHING_API_BEARER_TOKEN
@@ -1433,8 +1413,6 @@ govukApplications:
       kubernetesProbeEndpoints:
         startupProbe: "/healthcheck/ready"
       extraEnv:
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: PLEK_HOSTNAME_PREFIX
           value: draft-
         - name: ACCOUNT_API_BEARER_TOKEN
@@ -3374,8 +3352,6 @@ govukApplications:
         path: /app/public/assets/smartanswers
         s3Directory: "smartanswers"
       extraEnv:
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: LINK_CHECKER_API_BEARER_TOKEN
           valueFrom:
             secretKeyRef:
@@ -3990,8 +3966,6 @@ govukApplications:
               key: DATABASE_URL
         - name: GOOGLE_TAG_MANAGER_ID
           value: *publishing-design-system-gtm-id
-        - name: EMERGENCY_BANNER_REDIS_URL
-          value: *emergency-banner-redis
         - name: TAXONOMY_CACHE_REDIS_URL
           value: redis://whitehall-admin-redis/2
         - name: SIGNON_API_BEARER_TOKEN
