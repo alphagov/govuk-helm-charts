@@ -189,9 +189,9 @@ groups:
           description: >-
             The rate of search requests to search-api has gone over 10,000 requests per minute. Consider investigating.
 
-  - name: SearchApiCronjobs
+  - name: SearchApiCronjobAlerts
     rules:
-      - alert: CronjobFailed => CronjobSuccessThreshold
+      - alert: SearchApiLoadPageTraffic
         # Set alert to trigger when last successful time is over 50 hours
         expr: >-
           time() -
@@ -208,3 +208,45 @@ groups:
             since {{ $value | humanizeTimestamp }}
           cronjob_uri: >-
             applications/search-api?orphaned=false&resource=&node=batch%2FCronJob%2Fapps%2Fsearch-api-load-page-traffic%2F0&tab=logs
+      - alert: SearchApiGenerateSitemap
+        # Set alert to trigger when last successful time is over 26 hours
+        expr: >-
+          time() -
+          kube_cronjob_status_last_successful_time{cronjob="search-api-generate-sitemap"}
+          > 93600
+        for: 5m
+        labels:
+          severity: warning
+          destination: slack-search-team
+        annotations:
+          summary: search-api-generate-sitemap cronjob is failing
+          description: >-
+            The cronjob "search-api-generate-sitemap" has not run successfully
+            since {{ $value | humanizeTimestamp }}.
+          grafana_path: >-
+            d/emvd8hx/gov-uk-search-api-v1?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-44
+          runbook_url: >-
+            https://docs.publishing.service.gov.uk/manual/search-api-alerts-and-monitoring.html#generate-sitemap-alerts
+          cronjob_uri: >-
+            applications/search-api?orphaned=false&resource=&node=batch%2FCronJob%2Fapps%2Fsearch-api-generate-sitemap%2F0&tab=logs
+      - alert: SearchApiGenerateSitemap
+        # Set alert to trigger when last successful time is over 50 hours
+        expr: >-
+          time() -
+          kube_cronjob_status_last_successful_time{cronjob="search-api-generate-sitemap"}
+          > 180000
+        for: 5m
+        labels:
+          severity: critical
+          destination: slack-search-team
+        annotations:
+          summary: search-api-generate-sitemap cronjob continues to fail
+          description: >-
+            The cronjob "search-api-generate-sitemap" has not run successfully
+            since {{ $value | humanizeTimestamp }}. Re-run generate-sitemap job.
+          grafana_path: >-
+            d/emvd8hx/gov-uk-search-api-v1?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-44
+          runbook_url: >-
+            https://docs.publishing.service.gov.uk/manual/search-api-alerts-and-monitoring.html#generate-sitemap-alerts
+          cronjob_uri: >-
+            applications/search-api?orphaned=false&resource=&node=batch%2FCronJob%2Fapps%2Fsearch-api-generate-sitemap%2F0&tab=logs
