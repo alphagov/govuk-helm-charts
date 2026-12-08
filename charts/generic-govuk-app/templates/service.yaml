@@ -1,24 +1,34 @@
-{{- $fullName := include "generic-govuk-app.fullname" . }}
+{{- define "generic-govuk-app.service" -}}
+{{- $root := .root -}}
+{{- $fullName := include "generic-govuk-app.fullname" $root -}}
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ $fullName }}
+  name: {{ .name }}
   labels:
     app: {{ $fullName }}
     app.kubernetes.io/name: {{ $fullName }}
     app.kubernetes.io/component: app
-{{ if .Values.service.annotations }}
+{{- if $root.Values.service.annotations }}
   annotations:
-    {{- range $key, $value := .Values.service.annotations }}
+    {{- range $key, $value := $root.Values.service.annotations }}
     {{ $key }}: {{ $value }}
     {{- end }}
 {{- end }}
 spec:
-  type: {{ .Values.service.type }}
+  type: {{ $root.Values.service.type }}
   ports:
     - name: app
-      port: {{ .Values.service.port }}
-      targetPort: {{ .Values.nginxPort }}
+      port: {{ $root.Values.service.port }}
+      targetPort: {{ $root.Values.nginxPort }}
   selector:
     app: {{ $fullName }}
     app.kubernetes.io/component: app
+{{- end -}}
+
+{{- $fullName := include "generic-govuk-app.fullname" . -}}
+{{- include "generic-govuk-app.service" (dict "root" . "name" $fullName) }}
+{{- range .Values.additionalServices }}
+---
+{{- include "generic-govuk-app.service" (dict "root" $ "name" .) }}
+{{- end }}
