@@ -9,7 +9,7 @@ metadata:
     app: {{ $fullName }}
     app.kubernetes.io/name: {{ $fullName }}
     app.kubernetes.io/component: app
-{{- if $root.Values.service.annotations }}
+{{ if $root.Values.service.annotations }}
   annotations:
     {{- range $key, $value := $root.Values.service.annotations }}
     {{ $key }}: {{ $value }}
