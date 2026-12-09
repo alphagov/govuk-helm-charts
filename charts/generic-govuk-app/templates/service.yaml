@@ -30,5 +30,5 @@ spec:
 {{- include "generic-govuk-app.service" (dict "root" . "name" $fullName) }}
 {{- range .Values.additionalServices }}
 ---
-{{- include "generic-govuk-app.service" (dict "root" $ "name" .) }}
+{{ include "generic-govuk-app.service" (dict "root" $ "name" .) }}
 {{- end }}
