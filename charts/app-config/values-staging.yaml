@@ -38,6 +38,9 @@ _alb-ingress-waf-ruleset-www: &alb-ingress-waf-ruleset-www
 _alb-ingress-waf-ruleset-backend: &alb-ingress-waf-ruleset-backend
   alb.ingress.kubernetes.io/wafv2-acl-arn: >-
     arn:aws:wafv2:eu-west-1:696911096973:regional/webacl/backend_public_web_acl/c9585984-e065-462b-8e78-601aae0cabd8
+_alb-ingress-waf-ruleset-signon: &alb-ingress-waf-ruleset-signon
+  alb.ingress.kubernetes.io/wafv2-acl-arn: >-
+    arn:aws:wafv2:eu-west-1:696911096973:regional/webacl/signon_public_web_acl/e58dc927-2c16-4285-a7e1-873fc48a3d78
 _alb-ingress-group-backend: &alb-ingress-group-backend
   !!merge <<: *alb-ingress-waf-ruleset-backend
   alb.ingress.kubernetes.io/group.name: backend
@@ -3242,7 +3245,7 @@ govukApplications:
       ingress:
         enabled: true
         annotations:
-          !!merge <<: [*alb-ingress-defaults, *alb-ingress-waf-ruleset-backend]
+          !!merge <<: [*alb-ingress-defaults, *alb-ingress-waf-ruleset-signon]
           # TODO: remove certificate-arn annotation once ambiguous certs are
           # removed from Cert Manager.
           alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:696911096973:certificate/ea990af0-b7b7-4ce0-8145-56d639d54cde
