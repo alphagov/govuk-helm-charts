@@ -698,7 +698,7 @@
                         },
                         "expression": "",
                         "id": "",
-                        "label": "",
+                        "label": "blue-2xx",
                         "logGroups": [],
                         "matchExact": false,
                         "metricEditorMode": 0,
@@ -730,7 +730,7 @@
                         },
                         "expression": "",
                         "id": "",
-                        "label": "",
+                        "label": "blue-3xx",
                         "logGroups": [],
                         "matchExact": false,
                         "metricEditorMode": 0,
@@ -762,7 +762,7 @@
                         },
                         "expression": "",
                         "id": "",
-                        "label": "",
+                        "label": "blue-4xx",
                         "logGroups": [],
                         "matchExact": false,
                         "metricEditorMode": 0,
@@ -794,7 +794,7 @@
                         },
                         "expression": "",
                         "id": "",
-                        "label": "",
+                        "label": "blue-5xx",
                         "logGroups": [],
                         "matchExact": false,
                         "metricEditorMode": 0,
@@ -811,6 +811,134 @@
                       "version": "v0"
                     },
                     "refId": "D"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "group": "cloudwatch",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "dimensions": {
+                          "DomainName": "search-domain-green"
+                        },
+                        "expression": "",
+                        "id": "",
+                        "label": "green-2xx",
+                        "logGroups": [],
+                        "matchExact": false,
+                        "metricEditorMode": 0,
+                        "metricName": "2xx",
+                        "metricQueryType": 0,
+                        "namespace": "AWS/ES",
+                        "period": "",
+                        "queryLanguage": "CWLI",
+                        "queryMode": "Metrics",
+                        "region": "default",
+                        "sqlExpression": "",
+                        "statistic": "Average"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "E"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "group": "cloudwatch",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "dimensions": {
+                          "DomainName": "search-domain-green"
+                        },
+                        "expression": "",
+                        "id": "",
+                        "label": "green-3xx",
+                        "logGroups": [],
+                        "matchExact": false,
+                        "metricEditorMode": 0,
+                        "metricName": "3xx",
+                        "metricQueryType": 0,
+                        "namespace": "AWS/ES",
+                        "period": "",
+                        "queryLanguage": "CWLI",
+                        "queryMode": "Metrics",
+                        "region": "default",
+                        "sqlExpression": "",
+                        "statistic": "Average"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "F"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "group": "cloudwatch",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "dimensions": {
+                          "DomainName": "search-domain-green"
+                        },
+                        "expression": "",
+                        "id": "",
+                        "label": "green-4xx",
+                        "logGroups": [],
+                        "matchExact": false,
+                        "metricEditorMode": 0,
+                        "metricName": "4xx",
+                        "metricQueryType": 0,
+                        "namespace": "AWS/ES",
+                        "period": "",
+                        "queryLanguage": "CWLI",
+                        "queryMode": "Metrics",
+                        "region": "default",
+                        "sqlExpression": "",
+                        "statistic": "Average"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "G"
+                  }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "group": "cloudwatch",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "dimensions": {
+                          "DomainName": "search-domain-green"
+                        },
+                        "expression": "",
+                        "id": "",
+                        "label": "green-5xx",
+                        "logGroups": [],
+                        "matchExact": false,
+                        "metricEditorMode": 0,
+                        "metricName": "5xx",
+                        "metricQueryType": 0,
+                        "namespace": "AWS/ES",
+                        "period": "",
+                        "queryLanguage": "CWLI",
+                        "queryMode": "Metrics",
+                        "region": "default",
+                        "sqlExpression": "",
+                        "statistic": "Average"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "H"
                   }
                 }
               ],
