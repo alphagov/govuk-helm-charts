@@ -2,7 +2,11 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "emvd8hx"
+    "name": "emvd8hx",
+    "generation": 147,
+    "creationTimestamp": "2026-09-18T09:27:56Z",
+    "labels": {},
+    "annotations": {}
   },
   "spec": {
     "annotations": [
@@ -13,10 +17,10 @@
             "kind": "DataQuery",
             "group": "grafana",
             "version": "v0",
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "spec": {}
+            "spec": {},
+            "labels": {
+              "grafana.app/export-label": "grafana-1"
+            }
           },
           "enable": true,
           "hide": true,
@@ -48,14 +52,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status=~\"$server_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -131,14 +136,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status=~\"$server_error_status\"}[$__range])) / sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status!~\"$client_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -218,14 +224,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status=~\"$server_error_status\"}[$__range])) / sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status!~\"$client_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -305,14 +312,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status=~\"$server_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -388,14 +396,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(increase(http_requests_total{namespace=\"apps\", job=\"search-api\", search_api_endpoint=\"search\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -475,14 +484,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "max by() (search_api_opensearch_status)",
                         "legendFormat": "Cluster status",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -597,14 +607,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "avg by(node) (search_api_opensearch_disk_space)",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -716,9 +727,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "DomainName": "search-domain-blue"
@@ -738,6 +746,10 @@
                         "region": "default",
                         "sqlExpression": "",
                         "statistic": "Average"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "A",
@@ -751,9 +763,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "DomainName": "search-domain-blue"
@@ -773,6 +782,10 @@
                         "region": "default",
                         "sqlExpression": "",
                         "statistic": "Average"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "B",
@@ -786,9 +799,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "DomainName": "search-domain-blue"
@@ -808,6 +818,10 @@
                         "region": "default",
                         "sqlExpression": "",
                         "statistic": "Average"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "C",
@@ -821,9 +835,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "DomainName": "search-domain-blue"
@@ -843,6 +854,10 @@
                         "region": "default",
                         "sqlExpression": "",
                         "statistic": "Average"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "D",
@@ -949,15 +964,16 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "histogram_quantile(0.99, sum by(le) (rate(http_request_duration_seconds_bucket{job=\"search-api\", search_api_endpoint=\"search\"}[5m])))",
                         "instant": false,
                         "legendFormat": "Search API V1",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -971,9 +987,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "ClientId": "172025368201",
@@ -994,6 +1007,10 @@
                         "region": "eu-west-1",
                         "sqlExpression": "",
                         "statistic": "p99"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "C",
@@ -1007,12 +1024,13 @@
                       "kind": "DataQuery",
                       "group": "__expr__",
                       "version": "v0",
-                      "datasource": {
-                        "name": "__expr__"
-                      },
                       "spec": {
                         "expression": "$C / 1000",
                         "type": "math"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "__expr__-1",
+                        "grafana.app/export-datasource-name": "Expression"
                       }
                     },
                     "refId": "D",
@@ -1156,15 +1174,16 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "histogram_quantile(0.5, sum by(le) (rate(http_request_duration_seconds_bucket{job=\"search-api\", search_api_endpoint=\"search\"}[5m])))",
                         "instant": false,
                         "legendFormat": "Search API V1",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1178,9 +1197,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "ClientId": "172025368201",
@@ -1201,6 +1217,10 @@
                         "region": "eu-west-1",
                         "sqlExpression": "",
                         "statistic": "p50"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "C",
@@ -1214,12 +1234,13 @@
                       "kind": "DataQuery",
                       "group": "__expr__",
                       "version": "v0",
-                      "datasource": {
-                        "name": "__expr__"
-                      },
                       "spec": {
                         "expression": "$C / 1000",
                         "type": "math"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "__expr__-1",
+                        "grafana.app/export-datasource-name": "Expression"
                       }
                     },
                     "refId": "D",
@@ -1363,14 +1384,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum by(status) (rate(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status!=\"200\"}[5m])) / ignoring(status) group_left sum(rate(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\"}[5m]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate",
@@ -1480,14 +1502,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status=~\"$client_error_status|$server_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1563,14 +1586,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status!=\"200\"}[$__range])) / sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1647,14 +1671,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum by(status) (rate(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status=~\"$client_error_status|$server_error_status\"}[5m])) / ignoring(status) group_left sum(rate(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\"}[5m]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate",
@@ -1781,14 +1806,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status=~\"$client_error_status|$server_error_status\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1864,14 +1890,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status=~\"$server_error_status|$client_error_status\"}[$__range])) / sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1952,15 +1979,16 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "histogram_quantile(0.9, sum by(le) (rate(http_request_duration_seconds_bucket{job=\"search-api\", search_api_endpoint=\"search\"}[5m])))",
                         "instant": false,
                         "legendFormat": "Search API V1",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -1974,9 +2002,6 @@
                       "kind": "DataQuery",
                       "group": "cloudwatch",
                       "version": "v0",
-                      "datasource": {
-                        "name": "cloudwatch"
-                      },
                       "spec": {
                         "dimensions": {
                           "ClientId": "172025368201",
@@ -1997,6 +2022,10 @@
                         "region": "eu-west-1",
                         "sqlExpression": "",
                         "statistic": "p90"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "cloudwatch-1",
+                        "grafana.app/export-datasource-name": "CloudWatch"
                       }
                     },
                     "refId": "C",
@@ -2010,12 +2039,13 @@
                       "kind": "DataQuery",
                       "group": "__expr__",
                       "version": "v0",
-                      "datasource": {
-                        "name": "__expr__"
-                      },
                       "spec": {
                         "expression": "$C / 1000",
                         "type": "math"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "__expr__-1",
+                        "grafana.app/export-datasource-name": "Expression"
                       }
                     },
                     "refId": "D",
@@ -2159,9 +2189,6 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "exemplar": false,
@@ -2170,6 +2197,10 @@
                         "instant": true,
                         "legendFormat": "",
                         "range": false
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -2183,9 +2214,6 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "exemplar": false,
@@ -2194,6 +2222,10 @@
                         "instant": true,
                         "legendFormat": "",
                         "range": false
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "B",
@@ -2371,9 +2403,6 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "exemplar": false,
@@ -2382,6 +2411,10 @@
                         "instant": true,
                         "legendFormat": "",
                         "range": false
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success",
@@ -2395,9 +2428,6 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "exemplar": false,
@@ -2406,6 +2436,10 @@
                         "instant": true,
                         "legendFormat": "",
                         "range": false
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Schedule",
@@ -2600,15 +2634,16 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(rate(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\"}[5m])) * 60",
                         "instant": false,
                         "legendFormat": "All Search API V1 search requests",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "B",
@@ -2622,15 +2657,16 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum(rate(finder_frontend_searches_total{api=\"v1\"}[5m])) * 60",
                         "interval": "",
                         "legendFormat": "Search API V1 search requests via Finder Frontend",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -2769,14 +2805,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "builder",
                         "expr": "sum by(api) (increase(finder_frontend_search_request_duration_seconds_count{api=\"v1\"}[$__range]))",
                         "legendFormat": "__auto",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "A",
@@ -2856,14 +2893,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status=\"200\"}[5m])) / (sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\"}[5m])))",
                         "legendFormat": "All requests",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate",
@@ -2877,14 +2915,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status!~\"$server_error_status|$client_error_status\"}[5m])) / (sum(increase(http_requests_total{job=\"search-api\", search_api_endpoint=\"search\", status!~\"$client_error_status\"}[5m])))",
                         "legendFormat": "Excluding bad requests",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate excluding client errors",
@@ -3015,14 +3054,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status!~\"$client_error_status|$server_error_status\"}[5m])) / sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\"}[5m]))",
                         "legendFormat": "All requests",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate",
@@ -3036,14 +3076,15 @@
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
-                      "datasource": {
-                        "name": "prometheus"
-                      },
                       "spec": {
                         "editorMode": "code",
                         "expr": "sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status!~\"$server_error_status|$client_error_status\"}[5m])) / (sum(increase(http_requests_total{job=\"finder-frontend\", controller=\"finders\", search_api_version=\"v1\", status!~\"$client_error_status\"}[5m])))",
                         "legendFormat": "Excluding bad requests",
                         "range": true
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "prometheus-1",
+                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate excluding client errors",
@@ -3595,17 +3636,14 @@
       "fiscalYearStartMonth": 0
     },
     "title": "GOV.UK Search API V1",
-    "uid": "govuk-search-api-v1",
     "variables": [
       {
         "kind": "QueryVariable",
         "spec": {
           "name": "client_error_status",
           "current": {
-            "text": "All",
-            "value": [
-              "$__all"
-            ]
+            "text": "",
+            "value": ""
           },
           "label": "HTTP Client Error Status",
           "hide": "hideVariable",
@@ -3616,13 +3654,14 @@
             "kind": "DataQuery",
             "group": "prometheus",
             "version": "v0",
-            "datasource": {
-              "name": "prometheus"
-            },
             "spec": {
               "qryType": 1,
               "query": "label_values(http_requests_total{namespace=\"apps\"},status)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
+            },
+            "labels": {
+              "grafana.app/export-label": "prometheus-1",
+              "grafana.app/export-datasource-name": "Prometheus"
             }
           },
           "regex": "/^([4][0-9][0-9])$/",
@@ -3640,10 +3679,8 @@
         "spec": {
           "name": "server_error_status",
           "current": {
-            "text": "All",
-            "value": [
-              "$__all"
-            ]
+            "text": "",
+            "value": ""
           },
           "label": "HTTP Server Error Status",
           "hide": "hideVariable",
@@ -3654,13 +3691,14 @@
             "kind": "DataQuery",
             "group": "prometheus",
             "version": "v0",
-            "datasource": {
-              "name": "prometheus"
-            },
             "spec": {
               "qryType": 1,
               "query": "label_values(http_requests_total{namespace=\"apps\"},status)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
+            },
+            "labels": {
+              "grafana.app/export-label": "prometheus-1",
+              "grafana.app/export-datasource-name": "Prometheus"
             }
           },
           "regex": "/^(([5][0-9][0-9])|(-1))$/",
