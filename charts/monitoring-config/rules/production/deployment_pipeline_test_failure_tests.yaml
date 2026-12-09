@@ -26,7 +26,10 @@ tests:
               description: |-
                 The deployment pipeline is broken, the tests should run every 30 mins, please investigate immediately:
 
-                `kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps
+                ```
 
   - interval: 1m
     input_series: []
@@ -44,7 +47,10 @@ tests:
               description: |-
                 The deployment pipeline is broken, the tests should run every 30 mins, please investigate immediately:
 
-                `kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps
+                ```
 
   - interval: 1m
     input_series:
@@ -68,7 +74,10 @@ tests:
               description: |-
                 The deployment pipeline is broken, please investigate immediately:
 
-                `kubectl logs govuk-synthetic-test-app-cronjob -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl logs govuk-synthetic-test-app-cronjob -n apps
+                ```
 
           - exp_labels:
               severity: warning
@@ -79,7 +88,10 @@ tests:
               description: |-
                 The deployment pipeline is broken, please investigate immediately:
 
-                `kubectl logs govuk-synthetic-test-app-cronjob -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl logs govuk-synthetic-test-app-cronjob -n apps
+                ```
 
           - exp_labels:
               severity: warning
@@ -90,7 +102,10 @@ tests:
               description: |-
                 The deployment pipeline is broken, please investigate immediately:
 
-                `kubectl logs govuk-synthetic-test-app-cronjob -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl logs govuk-synthetic-test-app-cronjob -n apps
+                ```
 
   - interval: 1m
     start_timestamp: 2000
@@ -113,4 +128,7 @@ tests:
               description: |-
                 The deployment pipeline currently running job is taking too long, the tests run every 30 mins and should finish within 20 mins, please investigate immediately:
 
-                `kubectl logs govuk-synthetic-test-app-cronjob-long -n apps`
+                ```
+                  gds-cli aws govuk-production-readonly -s
+                  kubectl logs govuk-synthetic-test-app-cronjob-long -n apps
+                ```

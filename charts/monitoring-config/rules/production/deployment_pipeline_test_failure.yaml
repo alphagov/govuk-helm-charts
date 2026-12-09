@@ -11,7 +11,10 @@ groups:
           description: |-
             The deployment pipeline is broken, please investigate immediately:
 
-            `kubectl logs govuk-synthetic-test-app-cronjob -n apps`
+            ```
+              gds-cli aws govuk-production-readonly -s
+              kubectl logs govuk-synthetic-test-app-cronjob -n apps
+            ```
 
       - alert: DeploymentPipelineTestDidNotRun
         # yamllint disable-line rule:line-length
@@ -24,7 +27,10 @@ groups:
           description: |-
             The deployment pipeline is broken, the tests should run every 30 mins, please investigate immediately:
 
-            `kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps`
+            ```
+              gds-cli aws govuk-production-readonly -s
+              kubectl get job -l app=govuk-synthetic-test-app-cronjob -n apps
+            ```
 
       - alert: DeploymentPipelineTestJobTakingTooLong
         # yamllint disable-line rule:line-length
@@ -37,4 +43,7 @@ groups:
           description: |-
             The deployment pipeline currently running job is taking too long, the tests run every 30 mins and should finish within 20 mins, please investigate immediately:
 
-            `kubectl logs {{ $labels.job_name }} -n apps`
+            ```
+              gds-cli aws govuk-production-readonly -s
+              kubectl logs {{ $labels.job_name }} -n apps
+            ```
