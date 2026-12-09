@@ -57,7 +57,7 @@ spec:
         - name: nginx
           # The unprivileged variant listens on 8080 and runs as a non-root
           # user, as the namespace's `restricted` Pod Security requires.
-          image: nginxinc/nginx-unprivileged:1.29-alpine
+          image: nginx/nginx-unprivileged:1.31.10-alpine
           ports:
             - containerPort: 8080
           resources:
