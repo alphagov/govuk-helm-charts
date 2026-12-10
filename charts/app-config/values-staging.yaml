@@ -3942,6 +3942,8 @@ govukApplications:
             secretKeyRef:
               name: signon-token-whitehall-signon-api
               key: bearer_token
+        - name: GOVUK_CSP_REPORT_ONLY
+          value: "true"
       extraVolumes:
         - name: asset-uploads-efs
           persistentVolumeClaim:
