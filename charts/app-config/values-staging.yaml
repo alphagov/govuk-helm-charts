@@ -1032,9 +1032,9 @@ govukApplications:
               name: signon-token-email-alert-api-account-api
               key: bearer_token
         - name: ALERT_LISTENER_EMAIL_ACCOUNT
-          value: email-alert-api-staging@digital.cabinet-office.gov.uk
+          value: email-alert-api-support@dsit.gov.uk
         - name: BULK_MIGRATE_CONFIRMATION_EMAIL_ACCOUNT
-          value: email-alert-api-staging@digital.cabinet-office.gov.uk
+          value: email-alert-api-support@dsit.gov.uk
         - name: AWS_S3_ASSET_BUCKET_NAME
           value: "govuk-app-assets-staging"
         - name: DATABASE_URL
@@ -1065,7 +1065,7 @@ govukApplications:
         - name: GOVUK_NOTIFY_TEMPLATE_ID
           value: 2844a647-6bf1-4b01-a25c-569d2cc00849
         - name: GOVUK_NOTIFY_RECIPIENTS
-          value: email-alert-api-staging@digital.cabinet-office.gov.uk
+          value: email-alert-api-support@dsit.gov.uk
         - name: WEB_CONCURRENCY
           value: '10'
       nginxConfigMap:
