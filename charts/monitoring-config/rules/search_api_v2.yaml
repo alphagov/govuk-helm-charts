@@ -51,9 +51,9 @@ groups:
         annotations:
           summary: "Search API v2: Degraded search performance (acute)"
           grafana_path: >-
-            d/govuk-search/gov-uk-search?orgId=1&from=now-24h&to=now&timezone=browser
+            d/govuk-search/gov-uk-search-api-v2?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-7
           runbook_url: >-
-            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#alertmanager
+            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#search-api-v2-success-rates
           description: >-
             5 minute rolling success rate for search requests has dropped below 99% for more than 10
             minutes.
@@ -95,9 +95,9 @@ groups:
         annotations:
           summary: "Search API v2: Degraded search performance (mid)"
           grafana_path: >-
-            d/govuk-search/gov-uk-search?orgId=1&from=now-24h&to=now&timezone=browser
+            d/govuk-search/gov-uk-search-api-v2?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-7
           runbook_url: >-
-            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#alertmanager
+            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#search-api-v2-success-rates
           description: >-
             1 hour rolling success rate for search requests has dropped below 99.9% for more than 2
             hours.
@@ -147,9 +147,9 @@ groups:
         annotations:
           summary: "Search API v2: Degraded search performance (long)"
           grafana_path: >-
-            d/govuk-search/gov-uk-search?orgId=1&from=now-24h&to=now&timezone=browser
+            d/govuk-search/gov-uk-search-api-v2?orgId=1&from=now-24h&to=now&timezone=browser&viewPanel=panel-7
           runbook_url: >-
-            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#alertmanager
+            https://docs.publishing.service.gov.uk/manual/search-alerts-and-monitoring.html#search-api-v2-success-rates
           description: >-
             24 hour rolling success rate for search requests has dropped below 99.99% for more than 24
             hours.
