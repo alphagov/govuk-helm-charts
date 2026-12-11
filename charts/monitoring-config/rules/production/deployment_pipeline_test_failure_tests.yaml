@@ -77,7 +77,7 @@ tests:
 
                 ```
                   gds-cli aws govuk-production-readonly -s
-                  kubectl logs job/$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1) -n apps
+                  kubectl logs job/"$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1)" -n apps
                 ```
 
           - exp_labels:
@@ -91,7 +91,7 @@ tests:
 
                 ```
                   gds-cli aws govuk-production-readonly -s
-                  kubectl logs job/$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1) -n apps
+                  kubectl logs job/"$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1)" -n apps
                 ```
 
           - exp_labels:
@@ -105,7 +105,7 @@ tests:
 
                 ```
                   gds-cli aws govuk-production-readonly -s
-                  kubectl logs job/$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1) -n apps
+                  kubectl logs job/"$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1)" -n apps
                 ```
 
   # yamllint enable rule:line-length
