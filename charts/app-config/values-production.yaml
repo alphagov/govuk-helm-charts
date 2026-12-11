@@ -2445,10 +2445,6 @@ govukApplications:
             secretKeyRef:
               name: publisher-postgres
               key: DATABASE_URL
-        - name: EMAIL_GROUP_BUSINESS
-          value: publisher-alerts-business@digital.cabinet-office.gov.uk
-        - name: EMAIL_GROUP_CITIZEN
-          value: publisher-alerts-citizen@digital.cabinet-office.gov.uk
         - name: EMAIL_GROUP_DEV
           value: govuk-dev@digital.cabinet-office.gov.uk
         - name: EMAIL_GROUP_FORCE_PUBLISH_ALERTS
