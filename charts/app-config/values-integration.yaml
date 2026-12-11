@@ -482,7 +482,7 @@ govukApplications:
         - name: GOVUK_NOTIFY_TEMPLATE_ID
           value: &publishing-notify-template 759acac6-da53-4a19-b591-b7538c7c39de
         - name: PUBLISH_WITHOUT_2I_EMAIL
-          value: mainstream-publisher-notifications-integration@digital.cabinet-office.gov.uk
+          value: mainstream-force-publishing-alerts-integration@dsit.gov.uk
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
@@ -2391,14 +2391,10 @@ govukApplications:
             secretKeyRef:
               name: publisher-postgres
               key: DATABASE_URL
-        - name: EMAIL_GROUP_BUSINESS
-          value: mainstream-publisher-notifications-integration@digital.cabinet-office.gov.uk
-        - name: EMAIL_GROUP_CITIZEN
-          value: mainstream-publisher-notifications-integration@digital.cabinet-office.gov.uk
         - name: EMAIL_GROUP_DEV
-          value: mainstream-publisher-notifications-integration@digital.cabinet-office.gov.uk
+          value: mainstream-force-publishing-alerts-integration@dsit.gov.uk
         - name: EMAIL_GROUP_FORCE_PUBLISH_ALERTS
-          value: mainstream-publisher-notifications-integration@digital.cabinet-office.gov.uk
+          value: mainstream-force-publishing-alerts-integration@dsit.gov.uk
         - name: FACT_CHECK_SUBJECT_PREFIX
           value: dev
         - name: FACT_CHECK_REPLY_TO_ADDRESS
