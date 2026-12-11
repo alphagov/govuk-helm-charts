@@ -8,14 +8,16 @@ groups:
           destination: generic-slack-platform-engineering
         annotations:
           summary: "[{{ $labels.environment | toUpper }}] Deployment pipeline tests are failing"
+          # yamllint disable rule:line-length
           description: |-
             The deployment pipeline is broken, please investigate immediately:
 
             ```
               gds-cli aws govuk-production-readonly -s
-              kubectl logs govuk-synthetic-test-app-cronjob -n apps
+              kubectl logs job/$(kubectl get jobs -l app=govuk-synthetic-test-app-cronjob --sort-by='.metadata.creationTimestamp' --no-headers -n apps | grep -vE 'Running|Complete' | awk '{print $1}' | tail -n 1) -n apps
             ```
 
+      # yamllint enable rule:line-length
       - alert: DeploymentPipelineTestDidNotRun
         # yamllint disable-line rule:line-length
         expr: absent(kube_cronjob_status_last_schedule_time{namespace="apps", cronjob="govuk-synthetic-test-app-cronjob"}) or (time() - kube_cronjob_status_last_schedule_time{namespace="apps", cronjob="govuk-synthetic-test-app-cronjob"} > 2100)
@@ -45,5 +47,5 @@ groups:
 
             ```
               gds-cli aws govuk-production-readonly -s
-              kubectl logs {{ $labels.job_name }} -n apps
+              kubectl logs -l job-name={{ $labels.job_name }} -n apps
             ```
