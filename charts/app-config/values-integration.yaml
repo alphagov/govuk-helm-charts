@@ -2597,8 +2597,26 @@ govukApplications:
                 "www-origin.{{ .Values.publishingDomainSuffix }}"
             ]}}]
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=10
+          alb.ingress.kubernetes.io/conditions.router-search: |
+            [{"field": "host-header", "hostHeaderConfig": { "values": [
+                "www.{{ .Values.externalDomainSuffix }}",
+                "www-origin.{{ .Values.publishingDomainSuffix }}"
+            ]}}]
         hosts:
           - name: www-origin.{{ .Values.k8sExternalDomainSuffix }}
+        rules:
+          - host: "www-origin.eks.integration.govuk.digital"
+            http:
+              paths:
+                - path: /api/search.json
+                  pathType: Exact
+                  backend:
+                    service:
+                      name: router-search
+                      port:
+                        number: 80
+      additionalServices:
+        - router-search
       nginxConfigMap:
         create: false
         name: live-router-nginx-conf
