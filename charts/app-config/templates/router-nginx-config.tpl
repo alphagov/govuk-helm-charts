@@ -97,8 +97,6 @@ http {
     add_header Permissions-Policy $permissions_policy;
     add_header X-Content-Type-Options $x_content_type_options always;
 
-    proxy_set_header GOVUK-Request-Id $govuk_request_id;
-
     # Hide some internal headers
     proxy_hide_header X-Rack-Cache;
     proxy_hide_header X-Runtime;
@@ -117,19 +115,21 @@ http {
     # top-level location blocks (see further down) matches.
     location / {
       # Strip cookie headers by default.
-      proxy_pass         http://router;
-      proxy_redirect     off;
       proxy_hide_header  Set-Cookie;
+      proxy_set_header   Cookie '';
 
       proxy_set_header   Host $http_host;
       proxy_set_header   X-Real-IP $remote_addr;
       proxy_set_header   X-Forwarded-Server $host;
       proxy_set_header   X-Forwarded-Host $proxy_add_x_forwarded_host;
       proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header   Cookie '';
+      proxy_set_header   GOVUK-Request-Id $govuk_request_id;
 
       # Redirect to trim a (single) trailing slash or dot.
       rewrite ^\/(.+)[/.]$ $scheme://$host/$1 permanent;
+
+      proxy_pass         http://router;
+      proxy_redirect     off;
     }
 
     # Static assets are usually served up by Fastly. Prefixing www-origin.publishing.service.gov.uk onto a page in the live stack
@@ -148,20 +148,51 @@ http {
       add_header Cache-Control "max-age=31536000, public, immutable";
     }
 
-    # Allow cookie headers to pass for services that require them
-    # Requests for these services will use this location as nginx will select the most
-    # specific location directive for a given request
-    location ~* ^/(apply-for-a-licence|email|sign-in\/callback) {
-      proxy_pass         http://router;
-      proxy_redirect     off;
+    # Allow cookie headers to pass for services that require them.
+    # Regex locations are evaluated in the order they appear in this file so first match wins.
+    # Ensure that regex patterns don't overlap
+    location ~* ^/(email|sign-in\/callback) {
       proxy_set_header   Host $http_host;
       proxy_set_header   X-Real-IP $remote_addr;
       proxy_set_header   X-Forwarded-Server $host;
       proxy_set_header   X-Forwarded-Host $proxy_add_x_forwarded_host;
       proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header   GOVUK-Request-Id $govuk_request_id;
+
+      proxy_redirect     off;
+      proxy_pass         http://router;
+    }
+
+    # Allow cookie headers to pass
+    location ~* ^/apply-for-a-licence/? {
+      # Set proxy timeout to 50 seconds as a quick fix for problems
+      # where civica QueryPayments calls are taking too long.
+      proxy_read_timeout 50s;
+
+      proxy_set_header   Host $http_host;
+      proxy_set_header   X-Real-IP $remote_addr;
+      proxy_set_header   X-Forwarded-Server $host;
+      proxy_set_header   X-Forwarded-Host $proxy_add_x_forwarded_host;
+      proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header   GOVUK-Request-Id $govuk_request_id;
 
       # Allow large uploads to licensify-frontend
       client_max_body_size 50M;
+
+      # Licensify sends custom 500 errors, and we need to send No-Fallback: true
+      # to prevent the CDN from falling back to the mirror site.
+      # TODO: Licensify custom 500 errors are currently caught by Router and the standard GOV.UK error pages are
+      # served up.
+      add_header No-Fallback true always;
+      add_header Strict-Transport-Security $strict_transport_security;
+      add_header Permissions-Policy $permissions_policy;
+      add_header X-Content-Type-Options $x_content_type_options always;
+      {{- if (or (ne .Values.govukEnvironment "production") (eq .Stack "draft")) }}
+      add_header X-Robots-Tag "noindex";
+      {{- end }}
+
+      proxy_redirect     off;
+      proxy_pass http://router;
     }
 
     # Endpoint that isn't cached, which is used to assert that an external
@@ -229,24 +260,6 @@ http {
     location = /dla-ending/google6db9c061ce178960.html {
       add_header Content-Type text/html;
       return 200 '';
-    }
-
-    location ~ ^/apply-for-a-licence/? {
-      # Set proxy timeout to 50 seconds as a quick fix for problems
-      # where civica QueryPayments calls are taking too long.
-      proxy_read_timeout 50s;
-      proxy_pass http://router;
-      proxy_set_header   Host $http_host;
-      proxy_set_header   X-Real-IP $remote_addr;
-      proxy_set_header   X-Forwarded-Server $host;
-      proxy_set_header   X-Forwarded-Host $proxy_add_x_forwarded_host;
-      proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
-
-      # Licensify sends custom 500 errors, and we need to send No-Fallback: true
-      # to prevent the CDN from falling back to the mirror site.
-      # TODO: Put this in the Licensify nginx config when
-      # we have it running on EKS
-      add_header No-Fallback true always;
     }
 
     # Error response is intercepted from the backend (proxy_intercept_errors)
