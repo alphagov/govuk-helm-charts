@@ -2131,6 +2131,9 @@
                   "kind": "PanelQuery",
                   "spec": {
                     "query": {
+                      "datasource": {
+                        "name": "prometheus"
+                      },
                       "kind": "DataQuery",
                       "group": "prometheus",
                       "version": "v0",
@@ -2139,10 +2142,6 @@
                         "expr": "sum(rate(http_requests_total{job=\"search-api-v2\", controller=\"searches\", status=\"200\"}[5m]))\n/\nsum(rate(http_requests_total{job=\"search-api-v2\", controller=\"searches\"}[5m]))",
                         "legendFormat": "All requests",
                         "range": true
-                      },
-                      "labels": {
-                        "grafana.app/export-label": "prometheus-1",
-                        "grafana.app/export-datasource-name": "Prometheus"
                       }
                     },
                     "refId": "Success rate",
@@ -2179,7 +2178,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "12.4.2",
+            "version": "13.3.1",
             "spec": {
               "options": {
                 "legend": {
