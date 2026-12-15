@@ -921,6 +921,12 @@ govukApplications:
           memory: 200Mi
       redis:
         enabled: true
+      serviceAccount:
+        enabled: true
+        create: true
+        name: content-tagger
+        annotations:
+          eks.amazonaws.com/role-arn: arn:aws:iam::210287912431:role/content-tagger-integration
       nginxConfigMap:
         # Block public access to internal healthcheck endpoints.
         extraServerConf: |
@@ -971,6 +977,8 @@ govukApplications:
             secretKeyRef:
               name: content-tagger-postgres
               key: DATABASE_URL
+        - name: AWS_S3_BUCKET_NAME
+          value: govuk-integration-content-tagger
   - name: email-alert-api
     helmValues:
       arch: arm64
