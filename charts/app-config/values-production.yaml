@@ -2912,7 +2912,7 @@ govukApplications:
           suspend: false
         - name: generate-sitemap
           task: "sitemap:generate_and_upload"
-          schedule: "50 2 * * *"
+          schedule: "30 1 * * *"
         - name: load-page-traffic
           command: "./bin/load_page_traffic.sh"
           schedule: "0 22 * * *"
