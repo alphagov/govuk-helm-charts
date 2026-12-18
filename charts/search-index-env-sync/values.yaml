@@ -14,7 +14,7 @@ govukEnvironment: staging
 
 cronjobs:
   production:
-    blue-os3-snapshot:  # This would be too long as blue-opensearch3-domain-snapshot
+    green-os3-snapshot:  # This would be too long as green-opensearch3-domain-snapshot
       schedule: "51 1 * * *"
       args: [create_and_clean_up]
       extraEnv:
@@ -38,7 +38,7 @@ cronjobs:
               key: password
 
   staging:
-    blue-os3-cp-prod:  # This would be too long as blue-opensearch3-domain-cp-prod
+    green-os3-cp-prod:  # This would be too long as green-opensearch3-domain-cp-prod
       schedule: "50 2 * * *"
       args: [restore_latest]
       extraEnv:
@@ -46,7 +46,7 @@ cronjobs:
           value: govuk-production
         - name: SUBDOMAIN
           value: search-domain-opensearch
-    blue-os3-snapshot:  # This would be too long as blue-opensearch3-domain-snapshot
+    green-os3-snapshot:  # This would be too long as green-opensearch3-domain-snapshot
       schedule: "37 3 * * *"
       args: [create_and_clean_up]
       extraEnv:
@@ -72,7 +72,7 @@ cronjobs:
               key: password
 
   integration:
-    blue-os3-cp-stag:  # This would be too long as blue-opensearch3-domain-cp-staging
+    green-os3-cp-stag:  # This would be too long as green-opensearch3-domain-cp-staging
       schedule: "35 4 * * 1"
       args: [restore_latest]
       extraEnv:
@@ -81,7 +81,7 @@ cronjobs:
         - name: SUBDOMAIN
           value: search-domain-opensearch
       suspend: false
-    blue-os3-snapshot:  # This would be too long as blue-opensearch3-domain-snapshot
+    green-os3-snapshot:  # This would be too long as green-opensearch3-domain-snapshot
       schedule: "37 5 * * 1"
       args: [create_and_clean_up]
       extraEnv:
