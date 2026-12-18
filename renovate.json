@@ -3,7 +3,6 @@
     "extends": [
         "config:recommended",
         "helpers:pinGitHubActionDigests",
-        "github>alphagov/govuk-infrastructure:renovate"
     ],
     "platformAutomerge": true,
     "labels": [
@@ -30,6 +29,11 @@
         "charts/app-config/image-tags/**"
     ],
     "packageRules": [
+        {
+          "matchPackageNames": ["alphagov/govuk-infrastructure"],
+          "matchDepTypes": ["action"],
+          "enabled": false
+        },
         {
             "matchPackageNames": [
                 "renovate/renovate"
