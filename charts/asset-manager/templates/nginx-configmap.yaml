@@ -278,6 +278,11 @@ data:
           return 200 'ok\n';
         }
 
+        # Block public access to internal healthcheck endpoints.
+        location ~ ^/healthcheck(/|$|\.) {
+          return 403;
+        }
+
         # 1stline use this URL in their zendesk template
         location = /static/gov.uk_logotype_crown.png {
           absolute_redirect off;
