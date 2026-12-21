@@ -122,6 +122,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=3
         hosts:
           - name: account-api.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       kubernetesProbeEndpoints:
         startupProbe: "/healthcheck/ready"
       extraEnv:
@@ -281,6 +287,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=5
         hosts:
           - name: draft-origin.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       uploadAssets:
         enabled: false
       extraEnv:
@@ -357,6 +369,10 @@ govukApplications:
           # TODO: Find out which council is using this and ask them to update.
           location /eff/action/worldPayCallback {
             proxy_pass https://www.gov.uk/apply-for-a-licence/payment/worldpayCallback;
+          }
+          # Block public access to internal healthcheck endpoints.
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
           }
       cronTasks: []
   - name: collections
@@ -525,6 +541,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=3
         hosts:
           - name: content-block-manager.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       nginxProxyReadTimeout: 60s
       dbMigrationEnabled: true
       workers:
@@ -627,6 +649,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=60
         hosts:
           - name: content-data.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       nginxProxyReadTimeout: 60s
       workers:
         enabled: true
@@ -710,6 +738,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=60
         hosts:
           - name: content-data-api.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       nginxProxyReadTimeout: 60s
       uploadAssets:
         enabled: false
@@ -1077,6 +1111,10 @@ govukApplications:
           location ~ ^/(status-updates|spam-reports)(/|$) {
             limit_req zone=email_alert_api_public burst=20 nodelay;
             proxy_pass http://email-alert-api;
+          }
+          # Block public access to internal healthcheck endpoints.
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
           }
       cronTasks: []
   - name: email-alert-frontend
@@ -1584,6 +1622,12 @@ govukApplications:
             ]}}]
         hosts:
           - name: govspeak-preview.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       cronTasks: []
   - name: govuk-chat
     helmValues:
@@ -1636,6 +1680,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=3
         hosts:
           - name: chat.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       uploadAssets:
         s3Directory: chat
         path: /app/public/assets/chat
@@ -1845,6 +1895,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=25
         hosts:
           - name: hmrc-manuals-api.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       nginxProxyReadTimeout: 60s
       uploadAssets:
         enabled: false
@@ -2207,6 +2263,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=10
         hosts:
           - name: manuals-publisher.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       extraEnv:
         - name: ANONYMOUS_USER_ID_SECRET
           valueFrom: *anonymous_user_id_secret
@@ -2579,6 +2641,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=5
         hosts:
           - name: release.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       workers:
         enabled: false
       workerResources:
@@ -2817,6 +2885,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=1
         hosts:
           - name: search-admin.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       redis:
         enabled: true
       workers:
@@ -3169,6 +3243,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=1
         hosts:
           - name: service-manual-publisher.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       extraEnv:
         - name: ANONYMOUS_USER_ID_SECRET
           valueFrom: *anonymous_user_id_secret
@@ -3249,6 +3329,12 @@ govukApplications:
           external-dns.alpha.kubernetes.io/hostname: signon.{{ .Values.k8sExternalDomainSuffix }}
         hosts:
           - name: signon.{{ .Values.publishingDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       serviceAccount:
         enabled: true
         create: false
@@ -3367,6 +3453,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=1
         hosts:
           - name: short-url-manager.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       cronTasks:
         - name: organisations-import
           task: "organisations:import"
@@ -3445,6 +3537,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=5
         hosts:
           - name: specialist-publisher.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       extraEnv:
         - name: ANONYMOUS_USER_ID_SECRET
           valueFrom: *anonymous_user_id_secret
@@ -3523,6 +3621,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=30
         hosts:
           - name: support.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       uploadAssets:
         path: /app/public/assets/support
       workers:
@@ -3674,6 +3778,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=1
         hosts:
           - name: transition.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       dbMigrationEnabled: true
       workers:
         enabled: true
@@ -3763,6 +3873,12 @@ govukApplications:
           alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=15
         hosts:
           - name: travel-advice-publisher.{{ .Values.k8sExternalDomainSuffix }}
+      nginxConfigMap:
+        # Block public access to internal healthcheck endpoints.
+        extraServerConf: |
+          location ~ ^/healthcheck(/|$|\.) {
+            return 403;
+          }
       extraEnv:
         - name: ANONYMOUS_USER_ID_SECRET
           valueFrom: *anonymous_user_id_secret
