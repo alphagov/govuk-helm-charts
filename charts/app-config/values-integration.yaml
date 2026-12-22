@@ -4116,6 +4116,32 @@ govukApplications:
             secretKeyRef:
               name: signon-app-govuk-preview-app
               key: oauth_secret
+        # GitHub credentials (see govuk-preview-app's README). All optional,
+        # so a missing Secret never stops the app starting:
+        # - without the read token, GitHub's API is read unauthenticated,
+        #   which is limited to 60 requests an hour per IP;
+        # - without the webhook secret every pull request webhook delivery is
+        #   refused;
+        # - without the deploy token previews are still managed, but aren't
+        #   shown on their pull requests.
+        - name: PREVIEW_APP_READ_ONLY_GITHUB_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: govuk-preview-app-github
+              key: read_token
+              optional: true
+        - name: PREVIEW_APP_GITHUB_WEBHOOK_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: govuk-preview-app-github
+              key: webhook_secret
+              optional: true
+        - name: PREVIEW_APP_GITHUB_DEPLOY_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: govuk-preview-app-github
+              key: deploy_token
+              optional: true
         - name: PREVIEW_APP_KUBERNETES_NAMESPACE
           value: previews
         - name: PREVIEW_APP_BASE_DOMAIN
