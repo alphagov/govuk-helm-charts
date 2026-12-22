@@ -2341,9 +2341,6 @@ govukApplications:
       redis:
         enabled: true
       cronTasks:
-        - name: mail-fetcher
-          command: "script/mail_fetcher"
-          schedule: "*/5 * * * *"
         - name: reports-generate
           task: "reports:generate"
           schedule: "0 * * * *"
