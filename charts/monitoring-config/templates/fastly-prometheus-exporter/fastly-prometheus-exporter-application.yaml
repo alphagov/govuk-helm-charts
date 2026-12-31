@@ -19,6 +19,18 @@ spec:
         existingSecret:
           name: "govuk-fastly-api"
           key: "fastly-api-token"
+        podSecurityContext:
+          fsGroupChangePolicy: OnRootMismatch
+          runAsNonRoot: true
+          runAsUser: 1001
+          runAsGroup: 1001
+          seccompProfile:
+            type: RuntimeDefault
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
         serviceMonitor:
           enabled: true
         resources:
